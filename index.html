@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#6d4aff">
-  <title>LogoCraft — Crie seu Logo e Cartão Digital em Minutos</title>
+  <title>LogoCraft — Estúdio de Logo e Cartão Digital</title>
   <style>
     :root {
       --ink: #172033;
@@ -12,49 +12,57 @@
       --line: #e7e9f0;
       --brand: #6d4aff;
       --brand-dark: #5837da;
+      --accent-soft: #ede9fe;
       --soft: #f7f8fc;
-      --accent: #ede9fe;
       --ok: #15803d;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
       color: var(--ink);
       background: #fff;
     }
+
     a { text-decoration: none; color: inherit; }
-    .wrap { max-width: 1080px; margin: auto; padding: 0 20px; }
+    .hidden { display: none !important; }
+    .wrap { max-width: 1120px; margin: auto; padding: 0 22px; }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 15;
       background: #fff;
       border-bottom: 1px solid var(--line);
     }
+
     .nav {
-      height: 70px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
+
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: var(--brand);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 22px;
     }
-    .brand b { display: block; font-size: 17px; }
-    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .brand b { display: block; font-size: 18px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
     .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: #475467; }
+    .nav-links a:hover { color: var(--brand); }
 
     .btn {
       border: 0;
@@ -70,19 +78,28 @@
     }
     .btn.primary { background: var(--brand); color: #fff; }
     .btn.primary:hover { background: var(--brand-dark); }
-    .btn.secondary { background: #eef0f7; color: var(--ink); }
+    .btn.secondary { background: #eef0f7; color: #30394d; }
+    .btn.ghost {
+      width: 100%;
+      margin-top: 10px;
+      background: #faf9ff;
+      color: var(--brand);
+      border: 1px solid #d9d3ff;
+    }
     .btn.full { width: 100%; }
 
     .hero {
-      background: linear-gradient(135deg, #f4f1ff, #ffffff 62%);
-      padding: 72px 0;
+      background: linear-gradient(135deg, #f4f1ff, #fff 62%);
+      padding: 74px 0;
     }
+
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
       align-items: center;
     }
+
     .eyebrow {
       font-size: 11px;
       font-weight: 800;
@@ -90,14 +107,21 @@
       color: var(--brand);
       text-transform: uppercase;
     }
+
     h1 {
-      font-size: clamp(34px, 4.8vw, 54px);
-      line-height: 1.05;
-      letter-spacing: -1.6px;
-      margin: 12px 0 16px;
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -1.8px;
+      margin: 12px 0 18px;
+      max-width: 650px;
     }
-    .hero p { font-size: 17px; color: var(--muted); line-height: 1.6; margin: 0 0 24px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    h2 { font-size: 34px; letter-spacing: -1px; margin: 8px 0 10px; }
+    h3 { margin: 0 0 10px; font-size: 17px; }
+    p { color: var(--muted); line-height: 1.6; }
+    .hero p { font-size: 17px; max-width: 590px; margin: 0; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 
     .showcase-card {
       background: #fff;
@@ -108,13 +132,15 @@
       display: grid;
       gap: 16px;
     }
+
     .mini-logo {
-      background: var(--accent);
+      background: var(--accent-soft);
       border: 2px solid var(--brand);
       border-radius: 16px;
       padding: 18px;
       text-align: center;
     }
+
     .prism-badge {
       width: 64px;
       height: 64px;
@@ -126,6 +152,7 @@
       font-size: 28px;
       clip-path: polygon(18% 0%, 82% 0%, 100% 50%, 82% 100%, 18% 100%, 0% 50%);
     }
+
     .mini-card {
       border: 2px dashed var(--brand);
       border-radius: 16px;
@@ -135,6 +162,7 @@
       gap: 14px;
       background: #fff;
     }
+
     .mini-avatar {
       width: 52px;
       height: 52px;
@@ -147,96 +175,348 @@
       flex-shrink: 0;
     }
 
-    .section { padding: 72px 0; }
+    .section { padding: 74px 0; }
     .section.light { background: var(--soft); }
-    .section-head { text-align: center; max-width: 620px; margin: 0 auto 40px; }
-    .section-head h2 { font-size: 34px; letter-spacing: -1px; margin: 8px 0 10px; }
-    .section-head p { color: var(--muted); margin: 0; line-height: 1.6; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title p { margin: 8px auto; max-width: 560px; }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .tool-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
     }
-    .feature-box {
-      background: #fff;
+
+    .tool-tab {
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
+      background: #fff;
+      color: var(--ink);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
     }
-    .feature-box b { display: block; font-size: 16px; margin-bottom: 6px; }
-    .feature-box p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
 
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: stretch;
+    .tool-tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 10px 24px #6d4aff26;
     }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .controls,
+    .preview-panel {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 24px;
+      box-shadow: 0 10px 30px #10182808;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 13px;
+      padding-bottom: 24px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step:last-child { border: 0; margin: 0; padding-bottom: 0; }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .step h3 { font-size: 15px; }
+    .step label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; }
+
+    .step input:not([type=color]) {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #dfe3eb;
+      border-radius: 9px;
+      font: inherit;
+      outline: none;
+    }
+    .step input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px #6d4aff1c; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .border-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+    .choice,
+    .icon-choice,
+    .shape-choice,
+    .border-choice {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 9px;
+      cursor: pointer;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .choice { padding: 8px 4px; font-size: 11px; }
+    .choice span { display: block; font-size: 20px; color: var(--brand); margin-bottom: 4px; }
+    .shape-choice, .border-choice { padding: 8px 10px; }
+
+    .choice.active,
+    .icon-choice.active,
+    .shape-choice.active,
+    .border-choice.active,
+    .combo-btn.active {
+      border-color: var(--brand);
+      background: var(--accent-soft);
+      color: var(--ink);
+      box-shadow: 0 0 0 2px #6d4aff22;
+    }
+
+    .icon-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .icon-choice { height: 38px; font-size: 19px; }
+
+    .upload-label {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px dashed #c9c2ff;
+      background: #faf9ff;
+      padding: 11px;
+      border-radius: 9px;
+      color: #4e3bb2 !important;
+      cursor: pointer;
+      margin-top: 12px !important;
+      font-weight: 600;
+    }
+    .upload-label span { font-size: 11px; background: #ece8ff; padding: 5px 7px; border-radius: 6px; }
+
+    .text-btn { border: 0; background: none; color: #667085; font-size: 11px; padding: 8px 0; cursor: pointer; }
+
+    .color-grid { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .color-choice {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--c);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px #d9dce5;
+      cursor: pointer;
+    }
+    .color-choice.active { box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #fff; }
+    .color-grid input[type=color] { width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+    .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .combo-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #0000001c; flex-shrink: 0; }
+
+    .download-row { display: flex; gap: 8px; }
+    .download-row .btn { flex: 1; }
+
+    .preview-panel { position: sticky; top: 92px; }
+    .preview-head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+    .preview-head h3 { margin: 0; }
+    .preview-head p { font-size: 12px; margin: 3px 0; }
+    .reset-btn { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; }
+
+    .preview {
+      aspect-ratio: 1.45;
+      min-height: 310px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 26px;
+      position: relative;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+    }
+    .preview:before, .preview:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .preview:before { width: 180px; height: 180px; background: var(--color); right: -45px; top: -60px; }
+    .preview:after { width: 120px; height: 120px; background: var(--color); left: -38px; bottom: -48px; }
+
+    .preview.minimal { background: #fff; }
+    .preview.modern { background: var(--color); color: #fff; }
+    .preview.classic { background: var(--accent-soft); border: 4px solid var(--color); }
+    .preview.friendly { background: linear-gradient(135deg, var(--accent-soft), #fff); color: var(--ink); }
+    .preview.professional { background: #172033; color: #fff; }
+    .preview.natural { background: var(--accent-soft); color: var(--ink); }
+
+    .logo-content { text-align: center; z-index: 1; max-width: 100%; }
+    .preview-icon {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      color: var(--color);
+      background: var(--accent-soft);
+      border-color: var(--color);
+      overflow: hidden;
+    }
+    .modern .preview-icon, .professional .preview-icon {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+    .preview-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .shape-rounded { border-radius: 22px; }
+    .shape-circle { border-radius: 50%; }
+    .shape-square { border-radius: 4px; }
+    .shape-prism {
+      border-radius: 14px;
+      clip-path: polygon(18% 0%, 82% 0%, 100% 50%, 82% 100%, 18% 100%, 0% 50%);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .border-solid { border-width: 2.5px; border-style: solid; }
+    .border-dashed { border-width: 2.5px; border-style: dashed; }
+    .border-dotted { border-width: 3px; border-style: dotted; }
+    .border-double { border-width: 5px; border-style: double; }
+    .border-none { border-width: 0; border-style: none; }
+
+    .preview-name { font-size: clamp(22px, 3vw, 34px); font-weight: 800; overflow-wrap: anywhere; }
+    .preview-tagline { font-size: 14px; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere; }
+    .modern .preview-tagline, .professional .preview-tagline { color: #e4e7ec; }
+
+    .digital-card {
+      min-height: 280px;
+      border-radius: 20px;
+      padding: 26px;
+      background: linear-gradient(145deg, #fff, var(--accent-soft));
+      border-color: var(--color);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-shadow: 0 14px 30px rgba(16, 24, 40, 0.08);
+    }
+    .digital-card.layout-vertical { flex-direction: column; text-align: center; justify-content: center; }
+    .digital-card.layout-accent { border-left: 12px solid var(--color) !important; background: #fff; }
+
+    .card-avatar {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      color: var(--color);
+      background: #fff;
+      border-color: var(--color);
+      overflow: hidden;
+    }
+    .card-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-info { min-width: 0; flex: 1; }
+    .card-name { font-size: 22px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+    .card-role { font-size: 13px; font-weight: 700; color: var(--color); margin-top: 3px; }
+    .card-contacts { margin-top: 14px; display: grid; gap: 6px; }
+    .card-line { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+    .card-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .image-status { text-align: center; font-size: 11px; margin: 12px 0 0; }
+
+    .template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 920px; margin: auto; }
+    .template-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .template-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #10182810; }
+    .template-symbol {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 28px;
+    }
+    .template-card b, .template-card small { display: block; }
+    .template-card small { color: var(--muted); margin-top: 5px; }
+
+    .tech { background: #6d4aff; }
+    .eco { background: #15803d; }
+    .luxury { background: #b7791f; }
+    .creative { background: #be185d; }
+    .business { background: #0e7490; }
+    .simple { background: #344054; }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
     .plan-card {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px 24px;
+      border-radius: 20px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
     }
-    .plan-card.featured {
-      border: 2px solid var(--brand);
-      box-shadow: 0 20px 50px rgba(109, 74, 255, 0.14);
-    }
+    .plan-card.featured { border: 2px solid var(--brand); box-shadow: 0 18px 40px rgba(109, 74, 255, 0.14); }
     .badge {
       position: absolute;
       top: -12px;
-      right: 20px;
+      right: 18px;
       background: var(--brand);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .plan-title { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
-    .plan-desc { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
-    .price { font-size: 38px; font-weight: 900; letter-spacing: -1px; margin-bottom: 18px; }
+    .price { font-size: 36px; font-weight: 900; margin: 14px 0; }
     .price small { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .plan-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; font-size: 14px; }
+    .plan-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; font-size: 14px; }
     .plan-list li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .step-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .step-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--brand);
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
+    .help { max-width: 720px; }
+    .help li { margin: 12px 0; color: #475467; }
+    .help details { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 25px; }
+    .help summary { cursor: pointer; }
+    .help details p { font-size: 14px; }
 
-    footer {
-      background: var(--ink);
-      color: #fff;
-      padding: 28px 0;
-      font-size: 13px;
-    }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-    /* MODAL PIX */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -245,43 +525,23 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 30;
+      z-index: 40;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
       border-radius: 20px;
-      max-width: 460px;
+      max-width: 440px;
       width: 100%;
       padding: 24px;
       box-shadow: 0 24px 60px rgba(16, 24, 40, 0.25);
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .close-btn {
-      border: 0;
-      background: #f2f4f7;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .pix-box {
-      background: var(--soft);
-      border: 1px dashed #c9c2ff;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px 0;
-      font-size: 13px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { border: 0; background: #f2f4f7; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+    .pix-box { background: var(--soft); border: 1px dashed #c9c2ff; border-radius: 12px; padding: 14px; margin: 14px 0; font-size: 13px; }
     .pix-key {
       font-family: monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       background: #fff;
       border: 1px solid var(--line);
@@ -290,39 +550,79 @@
       margin: 8px 0;
       word-break: break-all;
     }
-    .modal-actions { display: grid; gap: 10px; margin-top: 14px; }
+
+    footer { background: #172033; color: #fff; padding: 25px 0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    footer span { color: #aab2c0; font-size: 13px; display: block; margin-top: 4px; }
+
+    .admin-star-btn {
+      background: transparent;
+      border: 0;
+      color: #aab2c0;
+      opacity: 0.35;
+      font-size: 14px;
+      line-height: 1;
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .admin-star-btn:hover,
+    .admin-star-btn:focus-visible {
+      opacity: 0.85;
+      color: #ffffff;
+      outline: none;
+    }
 
     @media (max-width: 820px) {
-      .hero-grid, .features-grid, .plans-grid, .steps-grid { grid-template-columns: 1fr; }
+      .hero-grid, .workspace, .plans-grid { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0; }
+      .preview-panel { position: static; }
+      .template-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0 15px; }
       .nav-links a.hide-sm { display: none; }
+      .section { padding: 55px 0; }
+      h1 { font-size: 40px; }
+      .controls, .preview-panel { padding: 17px; }
+      .choice-grid, .combo-grid, .border-grid { grid-template-columns: repeat(2, 1fr); }
+      .icon-grid { grid-template-columns: repeat(7, 1fr); }
+      .digital-card { flex-direction: column; text-align: center; }
+      .template-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .template-card { padding: 16px 7px; }
+      .template-card small { font-size: 11px; }
+      .download-row { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#topo">
+      <a class="brand" href="#top">
         <span class="brand-mark">✦</span>
         <span><b>LogoCraft</b><small>Estúdio de Logo e Cartão Digital</small></span>
       </a>
-      <div class="nav-links">
-        <a class="hide-sm" href="#recursos">Recursos</a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#criar">Estúdio</a>
         <a class="hide-sm" href="#planos">Valores</a>
-        <a class="btn primary" href="index.html">Testar prévia grátis</a>
-      </div>
+        <a class="hide-sm" href="#modelos">Modelos</a>
+        <a class="btn primary" href="#criar">Criar agora</a>
+      </nav>
     </div>
   </header>
 
-  <main id="topo">
+  <main id="top">
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">PRONTO PARA USAR NO CELULAR OU PC</span>
           <h1>Seu logo e cartão digital prontos em poucos minutos.</h1>
-          <p>Teste na hora sem complicação: escolha molduras arredondadas, forma de prisma, bordas personalizadas, combinações de cores ou envie sua própria foto e pague apenas pelo que precisar.</p>
+          <p>Escolha formatos como quadro arredondado, forma de prisma, redondo ou quadro simples, personalize bordas e combinações de cores, envie sua imagem e baixe sua arte.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#planos">Escolher pacote de uso</a>
-            <a class="btn secondary" href="index.html">Abrir estúdio e testar</a>
+            <button class="btn primary" type="button" onclick="switchTool('logo'); document.getElementById('criar').scrollIntoView({behavior:'smooth'})">Criar logo</button>
+            <button class="btn secondary" type="button" onclick="switchTool('card'); document.getElementById('criar').scrollIntoView({behavior:'smooth'})">Criar cartão digital</button>
           </div>
         </div>
 
@@ -337,56 +637,273 @@
             <div>
               <strong>Carlos Mendes</strong>
               <div style="font-size:12px;color:#6d4aff;font-weight:700;">Cartão Digital Interativo</div>
-              <div style="font-size:12px;color:#667085;margin-top:4px;">📱 WhatsApp • 🔗 Instagram • Baixe em PNG/JPG</div>
+              <div style="font-size:12px;color:#667085;margin-top:4px;">WhatsApp • Instagram • PNG / JPG</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="recursos" class="section light">
+    <section id="criar" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">2 FERRAMENTAS EM 1</span>
-          <h2>Tudo para apresentar seu negócio com profissionalismo</h2>
-          <p>Você monta na tela, vê o resultado em tempo real e libera o download quando estiver satisfeito.</p>
+        <div class="section-title">
+          <span class="eyebrow">ESTÚDIO INTERATIVO</span>
+          <h2>Monte seu logo ou cartão digital</h2>
+          <p>Escolha a ferramenta, faça suas escolhas e veja a prévia atualizar na hora.</p>
         </div>
-        <div class="features-grid">
-          <div class="feature-box">
-            <b>Criador de Logotipos</b>
-            <p>Estilos pronto para usar, ícones, quadros arredondados, forma de prisma, redondos e quadros simples.</p>
-          </div>
-          <div class="feature-box">
-            <b>Criador de Cartão Digital</b>
-            <p>Layouts horizontal, vertical ou com faixa lateral para enviar no WhatsApp e redes sociais.</p>
-          </div>
-          <div class="feature-box">
-            <b>Bordas, Cores e Sua Imagem</b>
-            <p>Bordas sólida, tracejada, pontilhada ou dupla, combinações prontas de cores e upload de foto ou logo.</p>
-          </div>
+
+        <div class="tool-switcher" role="tablist" aria-label="Escolher ferramenta">
+          <button id="tabLogo" class="tool-tab active" type="button" onclick="switchTool('logo')">✦ Criador de Logo</button>
+          <button id="tabCard" class="tool-tab" type="button" onclick="switchTool('card')">🪪 Criador de Cartão Digital</button>
+        </div>
+
+        <div class="workspace">
+          <aside class="controls">
+            <div id="logoControls">
+              <div class="step">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Nome e frase</h3>
+                  <label for="companyName">Nome da empresa ou negócio</label>
+                  <input id="companyName" placeholder="Ex.: Ana Doces" oninput="updateAll()">
+                  <label for="tagline">Frase curta (opcional)</label>
+                  <input id="tagline" placeholder="Ex.: Doces feitos com carinho" oninput="updateAll()">
+                </div>
+              </div>
+
+              <div class="step">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Estilo base do logo</h3>
+                  <div class="choice-grid">
+                    <button class="choice active" type="button" data-style="minimal" onclick="selectStyle('minimal')"><span>◌</span>Simples</button>
+                    <button class="choice" type="button" data-style="modern" onclick="selectStyle('modern')"><span>◆</span>Moderno</button>
+                    <button class="choice" type="button" data-style="classic" onclick="selectStyle('classic')"><span>✦</span>Clássico</button>
+                    <button class="choice" type="button" data-style="friendly" onclick="selectStyle('friendly')"><span>●</span>Amigável</button>
+                    <button class="choice" type="button" data-style="professional" onclick="selectStyle('professional')"><span>▣</span>Profissional</button>
+                    <button class="choice" type="button" data-style="natural" onclick="selectStyle('natural')"><span>⌁</span>Natural</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Ícone, formato e borda</h3>
+                  <label>Símbolo</label>
+                  <div class="icon-grid">
+                    <button class="icon-choice active" type="button" data-icon="star" onclick="selectIcon('star')">✦</button>
+                    <button class="icon-choice" type="button" data-icon="heart" onclick="selectIcon('heart')">♥</button>
+                    <button class="icon-choice" type="button" data-icon="rocket" onclick="selectIcon('rocket')">➤</button>
+                    <button class="icon-choice" type="button" data-icon="leaf" onclick="selectIcon('leaf')">❧</button>
+                    <button class="icon-choice" type="button" data-icon="diamond" onclick="selectIcon('diamond')">◆</button>
+                    <button class="icon-choice" type="button" data-icon="sun" onclick="selectIcon('sun')">☀</button>
+                    <button class="icon-choice" type="button" data-icon="none" onclick="selectIcon('none')">—</button>
+                  </div>
+
+                  <label>Formato do ícone / quadro</label>
+                  <div class="shape-grid">
+                    <button class="shape-choice active" type="button" data-shape="rounded" onclick="selectShape('rounded')">Quadro arredondado</button>
+                    <button class="shape-choice" type="button" data-shape="prism" onclick="selectShape('prism')">Forma de prisma</button>
+                    <button class="shape-choice" type="button" data-shape="circle" onclick="selectShape('circle')">Forma redonda</button>
+                    <button class="shape-choice" type="button" data-shape="square" onclick="selectShape('square')">Quadro simples</button>
+                  </div>
+
+                  <label>Tipo de borda</label>
+                  <div class="border-grid">
+                    <button class="border-choice active" type="button" data-border="solid" onclick="selectBorder('solid')">Sólida</button>
+                    <button class="border-choice" type="button" data-border="dashed" onclick="selectBorder('dashed')">Tracejada</button>
+                    <button class="border-choice" type="button" data-border="dotted" onclick="selectBorder('dotted')">Pontilhada</button>
+                    <button class="border-choice" type="button" data-border="double" onclick="selectBorder('double')">Dupla</button>
+                    <button class="border-choice" type="button" data-border="none" onclick="selectBorder('none')">Sem borda</button>
+                  </div>
+
+                  <label class="upload-label" for="logoImageInput">Enviar imagem para o logo <span>Escolher arquivo</span></label>
+                  <input id="logoImageInput" type="file" accept="image/*" hidden>
+                  <button class="text-btn" type="button" onclick="removerImagem('logo')">Remover imagem do logo</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cardControls" class="hidden">
+              <div class="step">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Dados do cartão digital</h3>
+                  <label for="cardName">Nome ou marca</label>
+                  <input id="cardName" placeholder="Ex.: Carlos Mendes" oninput="updateAll()">
+                  <label for="cardRole">Função ou especialidade</label>
+                  <input id="cardRole" placeholder="Ex.: Barbeiro e consultor de imagem" oninput="updateAll()">
+                  <label for="cardPhone">WhatsApp / Telefone</label>
+                  <input id="cardPhone" placeholder="Ex.: (17) 99999-0000" oninput="updateAll()">
+                  <label for="cardSocial">Instagram, site ou e-mail</label>
+                  <input id="cardSocial" placeholder="Ex.: @carlos.mendes ou contato@site.com" oninput="updateAll()">
+                  <label for="cardNote">Informação extra</label>
+                  <input id="cardNote" placeholder="Ex.: Atendimento com hora marcada" oninput="updateAll()">
+                </div>
+              </div>
+
+              <div class="step">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Formato e estilo do cartão</h3>
+                  <div class="choice-grid">
+                    <button class="choice active" type="button" data-card-layout="horizontal" onclick="selectCardLayout('horizontal')"><span>▭</span>Horizontal</button>
+                    <button class="choice" type="button" data-card-layout="vertical" onclick="selectCardLayout('vertical')"><span>▯</span>Vertical</button>
+                    <button class="choice" type="button" data-card-layout="accent" onclick="selectCardLayout('accent')"><span>◫</span>Faixa lateral</button>
+                  </div>
+
+                  <label>Formato da foto / ícone no cartão</label>
+                  <div class="shape-grid">
+                    <button class="shape-choice active" type="button" data-card-shape="rounded" onclick="selectCardShape('rounded')">Quadro arredondado</button>
+                    <button class="shape-choice" type="button" data-card-shape="prism" onclick="selectCardShape('prism')">Forma de prisma</button>
+                    <button class="shape-choice" type="button" data-card-shape="circle" onclick="selectCardShape('circle')">Forma redonda</button>
+                    <button class="shape-choice" type="button" data-card-shape="square" onclick="selectCardShape('square')">Quadro simples</button>
+                  </div>
+
+                  <label>Borda do cartão / avatar</label>
+                  <div class="border-grid">
+                    <button class="border-choice active" type="button" data-card-border="solid" onclick="selectCardBorder('solid')">Sólida</button>
+                    <button class="border-choice" type="button" data-card-border="dashed" onclick="selectCardBorder('dashed')">Tracejada</button>
+                    <button class="border-choice" type="button" data-card-border="dotted" onclick="selectCardBorder('dotted')">Pontilhada</button>
+                    <button class="border-choice" type="button" data-card-border="double" onclick="selectCardBorder('double')">Dupla</button>
+                    <button class="border-choice" type="button" data-card-border="none" onclick="selectCardBorder('none')">Sem borda</button>
+                  </div>
+
+                  <label class="upload-label" for="cardImageInput">Enviar foto ou logo para o cartão <span>Escolher arquivo</span></label>
+                  <input id="cardImageInput" type="file" accept="image/*" hidden>
+                  <button class="text-btn" type="button" onclick="removerImagem('card')">Remover imagem do cartão</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <span class="step-num">4</span>
+              <div>
+                <h3>Cores e combinações</h3>
+                <label>Cor principal e cor personalizada</label>
+                <div class="color-grid">
+                  <button class="color-choice active" type="button" style="--c:#6d4aff" data-color="#6d4aff" onclick="selectColor('#6d4aff')"></button>
+                  <button class="color-choice" type="button" style="--c:#0e7490" data-color="#0e7490" onclick="selectColor('#0e7490')"></button>
+                  <button class="color-choice" type="button" style="--c:#15803d" data-color="#15803d" onclick="selectColor('#15803d')"></button>
+                  <button class="color-choice" type="button" style="--c:#c2410c" data-color="#c2410c" onclick="selectColor('#c2410c')"></button>
+                  <button class="color-choice" type="button" style="--c:#be185d" data-color="#be185d" onclick="selectColor('#be185d')"></button>
+                  <button class="color-choice" type="button" style="--c:#1f2937" data-color="#1f2937" onclick="selectColor('#1f2937')"></button>
+                  <input id="customColor" type="color" value="#6d4aff" title="Escolher outra cor" onchange="selectColor(this.value)">
+                </div>
+
+                <label>Combinações prontas (cor principal + apoio)</label>
+                <div class="combo-grid">
+                  <button class="combo-btn active" type="button" data-combo="royal" onclick="applyCombo('royal')">
+                    <span class="swatch" style="background:#6d4aff"></span><span class="swatch" style="background:#ede9fe"></span> Violeta &amp; Lilás
+                  </button>
+                  <button class="combo-btn" type="button" data-combo="forest" onclick="applyCombo('forest')">
+                    <span class="swatch" style="background:#15803d"></span><span class="swatch" style="background:#dcfce7"></span> Verde &amp; Menta
+                  </button>
+                  <button class="combo-btn" type="button" data-combo="gold" onclick="applyCombo('gold')">
+                    <span class="swatch" style="background:#b45309"></span><span class="swatch" style="background:#fef3c7"></span> Âmbar &amp; Creme
+                  </button>
+                  <button class="combo-btn" type="button" data-combo="ocean" onclick="applyCombo('ocean')">
+                    <span class="swatch" style="background:#0369a1"></span><span class="swatch" style="background:#e0f2fe"></span> Oceano &amp; Gelo
+                  </button>
+                  <button class="combo-btn" type="button" data-combo="rose" onclick="applyCombo('rose')">
+                    <span class="swatch" style="background:#be185d"></span><span class="swatch" style="background:#fce7f3"></span> Rosa &amp; Rosé
+                  </button>
+                  <button class="combo-btn" type="button" data-combo="noir" onclick="applyCombo('noir')">
+                    <span class="swatch" style="background:#111827"></span><span class="swatch" style="background:#f3f4f6"></span> Grafite &amp; Névoa
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <span class="step-num">5</span>
+              <div>
+                <h3>Baixar ou compartilhar</h3>
+                <div class="download-row">
+                  <button class="btn primary" type="button" onclick="downloadArt('png')">Baixar PNG</button>
+                  <button class="btn secondary" type="button" onclick="downloadArt('jpg')">Baixar JPG</button>
+                </div>
+                <button id="copyCardBtn" class="btn ghost hidden" type="button" onclick="copyCardText()">Copiar texto do cartão</button>
+              </div>
+            </div>
+          </aside>
+
+          <section class="preview-panel">
+            <div class="preview-head">
+              <div>
+                <h3 id="previewTitle">Pré-visualização do Logo</h3>
+                <p id="previewSubtitle">Assim seu logo ficará</p>
+              </div>
+              <button class="reset-btn" type="button" onclick="resetCurrentTool()">Recomeçar</button>
+            </div>
+
+            <div id="logoPreviewWrap">
+              <div id="preview" class="preview minimal">
+                <div class="logo-content">
+                  <div id="previewIcon" class="preview-icon shape-rounded border-solid">✦</div>
+                  <div id="previewName" class="preview-name">Seu Negócio</div>
+                  <div id="previewTagline" class="preview-tagline">Sua frase aqui</div>
+                </div>
+              </div>
+              <p id="logoImageStatus" class="image-status">Você pode enviar uma imagem para o logo ou usar um símbolo.</p>
+            </div>
+
+            <div id="cardPreviewWrap" class="hidden">
+              <div id="cardPreview" class="digital-card layout-horizontal border-solid">
+                <div id="cardAvatar" class="card-avatar shape-rounded border-solid">✦</div>
+                <div class="card-info">
+                  <div id="cardPreviewName" class="card-name">Seu Nome ou Marca</div>
+                  <div id="cardPreviewRole" class="card-role">Sua especialidade</div>
+                  <div class="card-contacts">
+                    <div id="cardPreviewPhone" class="card-line">📱 (00) 00000-0000</div>
+                    <div id="cardPreviewSocial" class="card-line">🔗 @seuperfil</div>
+                    <div id="cardPreviewNote" class="card-note">Atendimento rápido e personalizado</div>
+                  </div>
+                </div>
+              </div>
+              <p id="cardImageStatus" class="image-status">Sem foto enviada: exibindo ícone padrão. Envie uma imagem acima se preferir.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="modelos" class="section light">
+      <div class="wrap">
+        <div class="section-title">
+          <span class="eyebrow">ESCOLHA E COMECE</span>
+          <h2>Modelos prontos</h2>
+          <p>Toque em um modelo para aplicar o estilo, a combinação de cores e o formato.</p>
+        </div>
+        <div class="template-grid">
+          <button class="template-card" type="button" onclick="applyTemplate('tech')"><span class="template-symbol tech">➤</span><b>Tecnologia</b><small>Prisma moderno e vibrante</small></button>
+          <button class="template-card" type="button" onclick="applyTemplate('eco')"><span class="template-symbol eco">❧</span><b>Natural</b><small>Redondo e suave</small></button>
+          <button class="template-card" type="button" onclick="applyTemplate('luxury')"><span class="template-symbol luxury">✦</span><b>Elegante</b><small>Clássico com borda dupla</small></button>
+          <button class="template-card" type="button" onclick="applyTemplate('creative')"><span class="template-symbol creative">♥</span><b>Criativo</b><small>Arredondado e acolhedor</small></button>
+          <button class="template-card" type="button" onclick="applyTemplate('business')"><span class="template-symbol business">▣</span><b>Profissional</b><small>Quadro simples e direto</small></button>
+          <button class="template-card" type="button" onclick="applyTemplate('simple')"><span class="template-symbol simple">◌</span><b>Minimalista</b><small>Limpo e essencial</small></button>
         </div>
       </div>
     </section>
 
     <section id="planos" class="section">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-title">
           <span class="eyebrow">PAGUE CONFORME O USO</span>
-          <h2>Escolha o plano ideal para o seu momento</h2>
-          <p>Sem mensalidade obrigatória. Liberação rápida via Pix com código de acesso.</p>
+          <h2>Escolha o plano ideal</h2>
+          <p>Liberação simples via Pix com código de acesso.</p>
         </div>
-
         <div class="plans-grid">
           <article class="plan-card">
             <div>
-              <h3 class="plan-title">Uso Avulso</h3>
-              <p class="plan-desc">Ideal para baixar 1 logo ou 1 cartão digital na hora.</p>
+              <h3>Uso Avulso</h3>
+              <p style="font-size:13px;">Para baixar 1 logo ou 1 cartão digital na hora.</p>
               <div class="price">R$ 4,00 <small>/ 1 arte</small></div>
               <ul class="plan-list">
                 <li>1 download em PNG ou JPG</li>
-                <li>Vale para Logo ou Cartão Digital</li>
-                <li>Upload de foto ou logotipo próprio</li>
-                <li>Todas as bordas e formatos (incluindo prisma)</li>
+                <li>Logo ou Cartão Digital</li>
+                <li>Upload de imagem próprio</li>
               </ul>
             </div>
             <button class="btn secondary full" type="button" onclick="openPixModal('Uso Avulso (1 arte)', 'R$ 4,00')">Liberar por R$ 4,00</button>
@@ -395,14 +912,13 @@
           <article class="plan-card featured">
             <span class="badge">MAIS ESCOLHIDO</span>
             <div>
-              <h3 class="plan-title">Pacote 10 Unidades</h3>
-              <p class="plan-desc">Perfeito para testar variações de logo e montar vários cartões.</p>
+              <h3>Pacote 10 Unidades</h3>
+              <p style="font-size:13px;">Para testar variações de logo e vários cartões.</p>
               <div class="price">R$ 19,00 <small>/ 10 artes</small></div>
               <ul class="plan-list">
-                <li>10 downloads (R$ 1,90 por arte)</li>
-                <li>Use entre Logo e Cartão Digital</li>
-                <li>Combinações de cores e molduras livres</li>
-                <li>Sem prazo curto para gastar seus créditos</li>
+                <li>10 downloads (R$ 1,90 cada)</li>
+                <li>Logo e Cartão Digital</li>
+                <li>Molduras, bordas e combinações livres</li>
               </ul>
             </div>
             <button class="btn primary full" type="button" onclick="openPixModal('Pacote 10 Unidades', 'R$ 19,00')">Liberar por R$ 19,00</button>
@@ -410,14 +926,13 @@
 
           <article class="plan-card">
             <div>
-              <h3 class="plan-title">Passe Livre 7 Dias</h3>
-              <p class="plan-desc">Para quem quer criar e baixar à vontade durante 1 semana.</p>
+              <h3>Passe Livre 7 Dias</h3>
+              <p style="font-size:13px;">Criações e downloads à vontade por 1 semana.</p>
               <div class="price">R$ 34,90 <small>/ 7 dias</small></div>
               <ul class="plan-list">
-                <li>Criações e downloads ilimitados por 7 dias</li>
-                <li>Ideal para campanhas, eventos ou vários negócios</li>
-                <li>Acesso completo ao LogoCraft</li>
-                <li>Suporte rápido para ativação</li>
+                <li>Uso livre por 7 dias</li>
+                <li>Logo e Cartão Digital</li>
+                <li>Ideal para campanhas ou vários clientes</li>
               </ul>
             </div>
             <button class="btn secondary full" type="button" onclick="openPixModal('Passe Livre 7 Dias', 'R$ 34,90')">Liberar por R$ 34,90</button>
@@ -426,92 +941,576 @@
       </div>
     </section>
 
-    <section class="section light">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">SIMPLES ASSIM</span>
-          <h2>Como funciona a liberação</h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-badge">1</div>
-            <b>Teste no estúdio</b>
-            <p style="font-size:14px;color:var(--muted);">Abra o app, monte seu logo ou cartão digital e veja a prévia antes de pagar.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-badge">2</div>
-            <b>Faça o Pix do pacote</b>
-            <p style="font-size:14px;color:var(--muted);">Escolha avulso, 10 unidades ou 7 dias e envie o comprovante para receber sua senha.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-badge">3</div>
-            <b>Baixe e compartilhe</b>
-            <p style="font-size:14px;color:var(--muted);">Salve em PNG ou JPG e envie direto no WhatsApp, Instagram ou gráfica.</p>
-          </div>
-        </div>
+    <section id="ajuda" class="section light">
+      <div class="wrap help">
+        <h2>Como usar</h2>
+        <ol>
+          <li>Escolha entre <b>Criador de Logo</b> ou <b>Criador de Cartão Digital</b>.</li>
+          <li>Preencha os textos, escolha formato e borda, combine cores ou envie sua imagem.</li>
+          <li>Baixe em PNG ou JPG para usar no WhatsApp, redes sociais ou impressão.</li>
+        </ol>
+        <details>
+          <summary><b>Glossário simples</b></summary>
+          <p><b>Forma de prisma:</b> recorte geométrico facetado com sensação de profundidade e brilho.</p>
+          <p><b>Combinação de cores:</b> dupla formada por uma cor principal e uma cor de apoio harmoniosa.</p>
+          <p><b>Cartão digital:</b> cartão visual com seus contatos para enviar por mensagem.</p>
+          <p><b>PNG:</b> imagem nítida para celular, site e redes sociais.</p>
+          <p><b>JPG:</b> arquivo leve, ideal para envio rápido.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <b>LogoCraft</b>
-      <span>Criador de Logotipos e Cartão Digital • Pagamento simples via Pix</span>
-    </div>
-  </footer>
-
-  <!-- MODAL PIX -->
-  <div id="pixModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalPlanTitle">
+  <div id="pixModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <strong id="modalPlanTitle">Liberar Acesso</strong>
+        <strong>Liberar Acesso via Pix</strong>
         <button class="close-btn" type="button" onclick="closePixModal()">✕</button>
       </div>
-      <p style="font-size:14px;color:var(--muted);margin:0;">
-        Plano selecionado: <b id="modalPlanName" style="color:var(--ink);"></b> — <b id="modalPlanPrice" style="color:var(--brand);"></b>
+      <p style="font-size:14px;margin:0;">
+        Plano: <b id="modalPlanName" style="color:var(--ink);"></b> — <b id="modalPlanPrice" style="color:var(--brand);"></b>
       </p>
-
       <div class="pix-box">
-        <div><b>Chave Pix para pagamento:</b></div>
-        <!-- SUBSTITUA APENAS LOCALMENTE ANTES DE PUBLICAR -->
+        <div><b>Chave Pix:</b></div>
         <div id="pixKeyText" class="pix-key">29029273801</div>
         <button class="btn secondary full" type="button" onclick="copyPixKey()">Copiar chave Pix</button>
       </div>
-
-      <p style="font-size:13px;color:var(--muted);margin:0;">
-        Após o pagamento, envie o comprovante para receber sua senha/código de liberação na hora.
-      </p>
-
-      <div class="modal-actions">
-        <!-- SUBSTITUA SEU_LINK_DE_CONTATO_AQUI PELO SEU LINK DE WHATSAPP OU CONTATO -->
-        <a id="sendReceiptLink" class="btn primary full" href="5517992644042" target="_blank" rel="noopener">Enviar comprovante e pedir senha</a>
-        <a class="btn secondary full" href="index.html">Já tenho senha • Abrir Estúdio</a>
-      </div>
+      <a class="btn primary full" href="5517992644042" target="_blank" rel="noopener">Enviar comprovante e pedir senha</a>
     </div>
   </div>
 
+  <footer>
+    <div class="wrap footer-row">
+      <div>
+        <b>LogoCraft</b>
+        <span>Crie. Combine. Compartilhe.</span>
+      </div>
+      <button
+        type="button"
+        class="admin-star-btn"
+        aria-label="Acesso restrito"
+        onclick="openAdminControl()"
+      >✦</button>
+    </div>
+  </footer>
+
   <script>
+    const ADMIN_ACCESS_KEY = window.ADMIN_ACCESS_KEY || 'SUA_SENHA_AQUI';
+    const ADMIN_CONTROL_URL = 'controle-logocraft.html';
+
+    function openAdminControl() {
+      const typed = window.prompt('Digite a senha de acesso:');
+      if (typed === null) return;
+      if (ADMIN_ACCESS_KEY && ADMIN_ACCESS_KEY !== 'SUA_SENHA_AQUI' && typed === ADMIN_ACCESS_KEY) {
+        window.location.href = ADMIN_CONTROL_URL;
+      } else {
+        window.alert('Senha inválida.');
+      }
+    }
+
+    const state = {
+      tool: 'logo',
+      style: 'minimal',
+      color: '#6d4aff',
+      softColor: '#ede9fe',
+      combo: 'royal',
+      icon: 'star',
+      shape: 'rounded',
+      border: 'solid',
+      logoImageEl: null,
+      cardLayout: 'horizontal',
+      cardShape: 'rounded',
+      cardBorder: 'solid',
+      cardImageEl: null
+    };
+
+    const icons = { star: '✦', heart: '♥', rocket: '➤', leaf: '❧', diamond: '◆', sun: '☀', none: '' };
+
+    const combos = {
+      royal: { color: '#6d4aff', soft: '#ede9fe' },
+      forest: { color: '#15803d', soft: '#dcfce7' },
+      gold: { color: '#b45309', soft: '#fef3c7' },
+      ocean: { color: '#0369a1', soft: '#e0f2fe' },
+      rose: { color: '#be185d', soft: '#fce7f3' },
+      noir: { color: '#111827', soft: '#f3f4f6' }
+    };
+
+    const templates = {
+      tech: { style: 'modern', color: '#6d4aff', soft: '#ede9fe', combo: 'royal', icon: 'rocket', shape: 'prism', border: 'solid', name: 'TechNova', tagline: 'Ideias que avançam' },
+      eco: { style: 'natural', color: '#15803d', soft: '#dcfce7', combo: 'forest', icon: 'leaf', shape: 'circle', border: 'dashed', name: 'Vida Verde', tagline: 'Escolhas para um mundo melhor' },
+      luxury: { style: 'classic', color: '#b45309', soft: '#fef3c7', combo: 'gold', icon: 'star', shape: 'rounded', border: 'double', name: 'Ateliê Prime', tagline: 'Detalhes que fazem a diferença' },
+      creative: { style: 'friendly', color: '#be185d', soft: '#fce7f3', combo: 'rose', icon: 'heart', shape: 'rounded', border: 'dotted', name: 'Casa Criativa', tagline: 'Feito para encantar' },
+      business: { style: 'professional', color: '#0369a1', soft: '#e0f2fe', combo: 'ocean', icon: 'diamond', shape: 'square', border: 'solid', name: 'Soluções Pro', tagline: 'Confiança para o seu negócio' },
+      simple: { style: 'minimal', color: '#111827', soft: '#f3f4f6', combo: 'noir', icon: 'none', shape: 'square', border: 'none', name: 'Seu Negócio', tagline: 'Simples e essencial' }
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function makeSoftHex(hex) {
+      const clean = (hex || '#6d4aff').replace('#', '');
+      if (clean.length !== 6) return '#ede9fe';
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const mix = c => Math.round(c + (255 - c) * 0.84);
+      return `#${[mix(r), mix(g), mix(b)].map(n => n.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function switchTool(tool) {
+      state.tool = tool;
+      const isLogo = tool === 'logo';
+      $('tabLogo').classList.toggle('active', isLogo);
+      $('tabCard').classList.toggle('active', !isLogo);
+      $('logoControls').classList.toggle('hidden', !isLogo);
+      $('cardControls').classList.toggle('hidden', isLogo);
+      $('logoPreviewWrap').classList.toggle('hidden', !isLogo);
+      $('cardPreviewWrap').classList.toggle('hidden', isLogo);
+      $('copyCardBtn').classList.toggle('hidden', isLogo);
+      $('previewTitle').textContent = isLogo ? 'Pré-visualização do Logo' : 'Pré-visualização do Cartão Digital';
+      $('previewSubtitle').textContent = isLogo ? 'Assim seu logo ficará' : 'Assim seu cartão será compartilhado';
+      updateAll();
+    }
+
+    function selectStyle(style) {
+      state.style = style;
+      document.querySelectorAll('[data-style]').forEach(b => b.classList.toggle('active', b.dataset.style === style));
+      updateAll();
+    }
+
+    function selectColor(color) {
+      state.color = color;
+      state.softColor = makeSoftHex(color);
+      state.combo = null;
+      document.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('active', b.dataset.color.toLowerCase() === color.toLowerCase()));
+      document.querySelectorAll('[data-combo]').forEach(b => b.classList.remove('active'));
+      $('customColor').value = color;
+      updateAll();
+    }
+
+    function applyCombo(comboKey) {
+      const c = combos[comboKey];
+      if (!c) return;
+      state.combo = comboKey;
+      state.color = c.color;
+      state.softColor = c.soft;
+      $('customColor').value = c.color;
+      document.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('active', b.dataset.color.toLowerCase() === c.color.toLowerCase()));
+      document.querySelectorAll('[data-combo]').forEach(b => b.classList.toggle('active', b.dataset.combo === comboKey));
+      updateAll();
+    }
+
+    function selectIcon(icon) {
+      state.icon = icon;
+      document.querySelectorAll('[data-icon]').forEach(b => b.classList.toggle('active', b.dataset.icon === icon));
+      updateAll();
+    }
+
+    function selectShape(shape) {
+      state.shape = shape;
+      document.querySelectorAll('#logoControls [data-shape]').forEach(b => b.classList.toggle('active', b.dataset.shape === shape));
+      updateAll();
+    }
+
+    function selectBorder(border) {
+      state.border = border;
+      document.querySelectorAll('#logoControls [data-border]').forEach(b => b.classList.toggle('active', b.dataset.border === border));
+      updateAll();
+    }
+
+    function selectCardLayout(layout) {
+      state.cardLayout = layout;
+      document.querySelectorAll('[data-card-layout]').forEach(b => b.classList.toggle('active', b.dataset.cardLayout === layout));
+      updateAll();
+    }
+
+    function selectCardShape(shape) {
+      state.cardShape = shape;
+      document.querySelectorAll('[data-card-shape]').forEach(b => b.classList.toggle('active', b.dataset.cardShape === shape));
+      updateAll();
+    }
+
+    function selectCardBorder(border) {
+      state.cardBorder = border;
+      document.querySelectorAll('[data-card-border]').forEach(b => b.classList.toggle('active', b.dataset.cardBorder === border));
+      updateAll();
+    }
+
+    function renderMediaBox(container, imgEl, fallbackSymbol) {
+      container.innerHTML = '';
+      if (imgEl) {
+        const clone = document.createElement('img');
+        clone.src = imgEl.src;
+        clone.alt = 'Imagem carregada';
+        container.appendChild(clone);
+      } else {
+        container.textContent = fallbackSymbol || '';
+      }
+    }
+
+    function updateLogoPreview() {
+      const name = $('companyName').value.trim() || 'Seu Negócio';
+      const tagline = $('tagline').value.trim() || 'Sua frase aqui';
+      const preview = $('preview');
+      preview.className = `preview ${state.style}`;
+      preview.style.setProperty('--color', state.color);
+      preview.style.setProperty('--accent-soft', state.softColor);
+
+      $('previewName').textContent = name;
+      $('previewTagline').textContent = tagline;
+
+      const iconBox = $('previewIcon');
+      iconBox.className = `preview-icon shape-${state.shape} border-${state.border}`;
+      renderMediaBox(iconBox, state.logoImageEl, icons[state.icon]);
+
+      $('logoImageStatus').textContent = state.logoImageEl
+        ? 'Imagem do logo carregada. Você pode trocar ou remover a qualquer momento.'
+        : 'Você pode enviar uma imagem para o logo ou usar um símbolo.';
+    }
+
+    function updateCardPreview() {
+      const name = $('cardName').value.trim() || 'Seu Nome ou Marca';
+      const role = $('cardRole').value.trim() || 'Sua especialidade';
+      const phone = $('cardPhone').value.trim() || '(00) 00000-0000';
+      const social = $('cardSocial').value.trim() || '@seuperfil';
+      const note = $('cardNote').value.trim() || 'Atendimento rápido e personalizado';
+
+      const card = $('cardPreview');
+      card.className = `digital-card layout-${state.cardLayout} border-${state.cardBorder}`;
+      card.style.setProperty('--color', state.color);
+      card.style.setProperty('--accent-soft', state.softColor);
+
+      const avatar = $('cardAvatar');
+      avatar.className = `card-avatar shape-${state.cardShape} border-${state.cardBorder}`;
+      renderMediaBox(avatar, state.cardImageEl, icons[state.icon] || '✦');
+
+      $('cardPreviewName').textContent = name;
+      $('cardPreviewRole').textContent = role;
+      $('cardPreviewPhone').textContent = `📱 ${phone}`;
+      $('cardPreviewSocial').textContent = `🔗 ${social}`;
+      $('cardPreviewNote').textContent = note;
+
+      $('cardImageStatus').textContent = state.cardImageEl
+        ? 'Imagem do cartão carregada. Você pode trocar ou remover quando quiser.'
+        : 'Sem foto enviada: exibindo ícone padrão. Envie uma imagem acima se preferir.';
+    }
+
+    function updateAll() {
+      document.documentElement.style.setProperty('--brand', state.color);
+      document.documentElement.style.setProperty('--accent-soft', state.softColor);
+      updateLogoPreview();
+      updateCardPreview();
+    }
+
+    function applyTemplate(name) {
+      const t = templates[name];
+      if (!t) return;
+      switchTool('logo');
+      $('companyName').value = t.name;
+      $('tagline').value = t.tagline;
+      state.color = t.color;
+      state.softColor = t.soft;
+      state.combo = t.combo;
+      $('customColor').value = t.color;
+      document.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('active', b.dataset.color.toLowerCase() === t.color.toLowerCase()));
+      document.querySelectorAll('[data-combo]').forEach(b => b.classList.toggle('active', b.dataset.combo === t.combo));
+      selectStyle(t.style);
+      selectIcon(t.icon);
+      selectShape(t.shape);
+      selectBorder(t.border);
+      document.getElementById('criar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleImageUpload(target, file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { alert('Escolha uma imagem ou foto.'); return; }
+      if (file.size > 5 * 1024 * 1024) { alert('Escolha uma imagem com até 5 MB.'); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          if (target === 'logo') state.logoImageEl = img;
+          else state.cardImageEl = img;
+          updateAll();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removerImagem(target) {
+      if (target === 'logo') { state.logoImageEl = null; $('logoImageInput').value = ''; }
+      else { state.cardImageEl = null; $('cardImageInput').value = ''; }
+      updateAll();
+    }
+
+    function resetCurrentTool() {
+      if (state.tool === 'logo') {
+        $('companyName').value = '';
+        $('tagline').value = '';
+        removerImagem('logo');
+        selectStyle('minimal');
+        selectIcon('star');
+        selectShape('rounded');
+        selectBorder('solid');
+      } else {
+        $('cardName').value = '';
+        $('cardRole').value = '';
+        $('cardPhone').value = '';
+        $('cardSocial').value = '';
+        $('cardNote').value = '';
+        removerImagem('card');
+        selectCardLayout('horizontal');
+        selectCardShape('rounded');
+        selectCardBorder('solid');
+      }
+      applyCombo('royal');
+    }
+
+    function traceShape(ctx, x, y, w, h, shape) {
+      ctx.beginPath();
+      if (shape === 'circle') {
+        ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+      } else if (shape === 'square') {
+        ctx.rect(x, y, w, h);
+      } else if (shape === 'prism') {
+        const inset = w * 0.18;
+        ctx.moveTo(x + inset, y);
+        ctx.lineTo(x + w - inset, y);
+        ctx.lineTo(x + w, y + h / 2);
+        ctx.lineTo(x + w - inset, y + h);
+        ctx.lineTo(x + inset, y + h);
+        ctx.lineTo(x, y + h / 2);
+        ctx.closePath();
+      } else {
+        const r = Math.min(28, w * 0.22, h * 0.22);
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+    }
+
+    function applyCanvasBorder(ctx, borderType, color) {
+      if (borderType === 'none') return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      if (borderType === 'dashed') ctx.setLineDash([18, 12]);
+      else if (borderType === 'dotted') ctx.setLineDash([5, 10]);
+      else ctx.setLineDash([]);
+      ctx.lineWidth = borderType === 'double' ? 10 : 6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function fitFont(ctx, text, maxWidth, start, weight = '700', family = 'Arial') {
+      let size = start;
+      do {
+        ctx.font = `${weight} ${size}px ${family}`;
+        size -= 2;
+      } while (ctx.measureText(text).width > maxWidth && size > 18);
+      return size;
+    }
+
+    function drawLogoCanvas() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1100;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const isDarkBg = state.style === 'modern' || state.style === 'professional';
+      const bgFill = state.style === 'modern' ? state.color : state.style === 'professional' ? '#172033' : state.softColor;
+
+      ctx.fillStyle = bgFill;
+      traceShape(ctx, 70, 70, w - 140, h - 140, 'rounded');
+      ctx.fill();
+      if (state.style === 'classic') {
+        ctx.strokeStyle = state.color;
+        ctx.lineWidth = 14;
+        ctx.stroke();
+      }
+
+      const boxSize = 230;
+      const bx = w / 2 - boxSize / 2;
+      const by = 200;
+
+      ctx.save();
+      traceShape(ctx, bx, by, boxSize, boxSize, state.shape);
+      ctx.fillStyle = isDarkBg ? 'rgba(255,255,255,0.16)' : '#ffffff';
+      ctx.fill();
+      ctx.clip();
+
+      if (state.logoImageEl) {
+        ctx.drawImage(state.logoImageEl, bx, by, boxSize, boxSize);
+      } else {
+        ctx.fillStyle = isDarkBg ? '#ffffff' : state.color;
+        ctx.font = '115px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(icons[state.icon] || '', w / 2, by + boxSize / 2 + 4);
+      }
+      ctx.restore();
+
+      traceShape(ctx, bx, by, boxSize, boxSize, state.shape);
+      applyCanvasBorder(ctx, state.border, isDarkBg ? '#ffffff' : state.color);
+
+      const name = $('companyName').value.trim() || 'Seu Negócio';
+      const tagline = $('tagline').value.trim() || 'Sua frase aqui';
+      const fontFamily = state.style === 'classic' ? 'Georgia' : 'Arial';
+      const nameSize = fitFont(ctx, name, 1200, 96, '700', fontFamily);
+
+      ctx.font = `700 ${nameSize}px ${fontFamily}`;
+      ctx.fillStyle = isDarkBg ? '#ffffff' : '#172033';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(name, w / 2, 570);
+
+      ctx.font = '38px Arial';
+      ctx.fillStyle = isDarkBg ? '#e4e7ec' : '#667085';
+      ctx.fillText(tagline, w / 2, 645);
+
+      ctx.fillStyle = isDarkBg ? '#ffffff' : state.color;
+      ctx.fillRect(w / 2 - 110, h - 150, 220, 10);
+      return canvas;
+    }
+
+    function drawCardCanvas() {
+      const isVertical = state.cardLayout === 'vertical';
+      const canvas = document.createElement('canvas');
+      canvas.width = isVertical ? 1080 : 1600;
+      canvas.height = isVertical ? 1440 : 960;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.fillStyle = state.softColor;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#ffffff';
+      traceShape(ctx, 56, 56, w - 112, h - 112, 'rounded');
+      ctx.fill();
+      traceShape(ctx, 56, 56, w - 112, h - 112, 'rounded');
+      applyCanvasBorder(ctx, state.cardBorder, state.color);
+
+      if (state.cardLayout === 'accent') {
+        ctx.fillStyle = state.color;
+        ctx.fillRect(56, 56, 28, h - 112);
+      }
+
+      const avSize = 220;
+      const avX = isVertical ? w / 2 - avSize / 2 : 160;
+      const avY = isVertical ? 170 : h / 2 - avSize / 2;
+
+      ctx.save();
+      traceShape(ctx, avX, avY, avSize, avSize, state.cardShape);
+      ctx.fillStyle = state.softColor;
+      ctx.fill();
+      ctx.clip();
+
+      if (state.cardImageEl) {
+        ctx.drawImage(state.cardImageEl, avX, avY, avSize, avSize);
+      } else {
+        ctx.fillStyle = state.color;
+        ctx.font = '105px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(icons[state.icon] || '✦', avX + avSize / 2, avY + avSize / 2 + 4);
+      }
+      ctx.restore();
+
+      traceShape(ctx, avX, avY, avSize, avSize, state.cardShape);
+      applyCanvasBorder(ctx, state.cardBorder, state.color);
+
+      const name = $('cardName').value.trim() || 'Seu Nome ou Marca';
+      const role = $('cardRole').value.trim() || 'Sua especialidade';
+      const phone = $('cardPhone').value.trim() || '(00) 00000-0000';
+      const social = $('cardSocial').value.trim() || '@seuperfil';
+      const note = $('cardNote').value.trim() || 'Atendimento rápido e personalizado';
+
+      const tx = isVertical ? w / 2 : 450;
+      const align = isVertical ? 'center' : 'left';
+      let ty = isVertical ? 490 : 280;
+
+      ctx.textAlign = align;
+      ctx.textBaseline = 'alphabetic';
+
+      const titleSize = fitFont(ctx, name, isVertical ? 840 : 980, 64, '700', 'Arial');
+      ctx.font = `700 ${titleSize}px Arial`;
+      ctx.fillStyle = '#172033';
+      ctx.fillText(name, tx, ty);
+
+      ty += 56;
+      ctx.font = '700 34px Arial';
+      ctx.fillStyle = state.color;
+      ctx.fillText(role, tx, ty);
+
+      ty += 85;
+      ctx.font = '32px Arial';
+      ctx.fillStyle = '#172033';
+      ctx.fillText(`WhatsApp / Tel: ${phone}`, tx, ty);
+
+      ty += 54;
+      ctx.fillText(`Rede / Contato: ${social}`, tx, ty);
+
+      ty += 62;
+      ctx.font = '28px Arial';
+      ctx.fillStyle = '#667085';
+      ctx.fillText(note, tx, ty);
+      return canvas;
+    }
+
+    function downloadArt(format) {
+      const canvas = state.tool === 'logo' ? drawLogoCanvas() : drawCardCanvas();
+      const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+      const prefix = state.tool === 'logo' ? 'meu-logo' : 'meu-cartao-digital';
+      const link = document.createElement('a');
+      link.download = `${prefix}.${format}`;
+      link.href = canvas.toDataURL(mime, 0.94);
+      link.click();
+    }
+
+    function copyCardText() {
+      const name = $('cardName').value.trim() || 'Seu Nome ou Marca';
+      const role = $('cardRole').value.trim() || 'Sua especialidade';
+      const phone = $('cardPhone').value.trim() || '(00) 00000-0000';
+      const social = $('cardSocial').value.trim() || '@seuperfil';
+      const note = $('cardNote').value.trim() || '';
+      const text = [name, role, `Contato: ${phone}`, `Rede: ${social}`, note].filter(Boolean).join('\n');
+      navigator.clipboard?.writeText(text).then(() => alert('Dados do cartão copiados!')).catch(() => alert('Não foi possível copiar automaticamente.'));
+    }
+
     function openPixModal(planName, planPrice) {
-      document.getElementById('modalPlanName').textContent = planName;
-      document.getElementById('modalPlanPrice').textContent = planPrice;
-      document.getElementById('pixModal').classList.add('open');
+      $('modalPlanName').textContent = planName;
+      $('modalPlanPrice').textContent = planPrice;
+      $('pixModal').classList.add('open');
     }
 
     function closePixModal() {
-      document.getElementById('pixModal').classList.remove('open');
+      $('pixModal').classList.remove('open');
     }
 
     function copyPixKey() {
-      const key = document.getElementById('pixKeyText').textContent.trim();
-      navigator.clipboard?.writeText(key).then(() => {
-        alert('Chave Pix copiada!');
-      }).catch(() => {
-        alert('Copie manualmente a chave exibida na caixa.');
-      });
+      const key = $('pixKeyText').textContent.trim();
+      navigator.clipboard?.writeText(key).then(() => alert('Chave Pix copiada!')).catch(() => alert('Copie manualmente a chave exibida.'));
     }
 
-    document.getElementById('pixModal').addEventListener('click', e => {
-      if (e.target.id === 'pixModal') closePixModal();
+    $('pixModal').addEventListener('click', e => { if (e.target.id === 'pixModal') closePixModal(); });
+    $('logoImageInput').addEventListener('change', e => handleImageUpload('logo', e.target.files[0]));
+    $('cardImageInput').addEventListener('change', e => handleImageUpload('card', e.target.files[0]));
+
+    window.addEventListener('load', () => {
+      applyCombo('royal');
+      selectStyle('minimal');
+      selectIcon('star');
+      selectShape('rounded');
+      selectBorder('solid');
+      switchTool('logo');
     });
   </script>
 </body>
