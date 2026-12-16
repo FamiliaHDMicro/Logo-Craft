@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Central LogoCraft — Gerador de Senhas e Controle</title>
+  <title>Central LogoCraft — Envio Rápido de Senhas por E-mail e Zap</title>
   <style>
     :root {
       --ink: #172033;
@@ -24,16 +24,16 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
       background: var(--soft);
       color: var(--ink);
-      padding: 22px;
+      padding: 20px;
     }
-    .wrap { max-width: 1160px; margin: auto; }
+    .wrap { max-width: 1220px; margin: auto; }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     h1 { margin: 0; font-size: 24px; }
     .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
@@ -42,7 +42,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .stat-card {
       background: #fff;
@@ -55,7 +55,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -65,30 +65,37 @@
       border-radius: 16px;
       padding: 20px;
     }
-    .panel h2 { margin: 0 0 14px; font-size: 17px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    .panel h2 { margin: 0 0 12px; font-size: 17px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 5px; font-weight: 700; }
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px;
       border: 1px solid #d0d5dd;
-      border-radius: 9px;
+      border-radius: 10px;
       font: inherit;
       font-size: 14px;
     }
     .code-row { display: flex; gap: 8px; }
-    .code-row input { font-family: monospace; font-weight: 700; letter-spacing: 0.5px; }
+    .code-row input { font-family: monospace; font-weight: 800; letter-spacing: 0.6px; }
 
     .btn {
       border: 0;
-      border-radius: 9px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 12px 15px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
     }
     .btn.primary { background: var(--brand); color: #fff; }
+    .btn.zap { background: #16a34a; color: #fff; }
+    .btn.mail { background: #0284c7; color: #fff; }
     .btn.secondary { background: #eef0f7; color: var(--ink); }
-    .btn.sm { padding: 6px 10px; font-size: 12px; }
+    .btn.sm { padding: 8px 11px; font-size: 12px; }
     .btn.danger { background: #fee2e2; color: #991b1b; }
     .btn.full { width: 100%; margin-top: 14px; }
 
@@ -98,17 +105,17 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .toolbar input { flex: 1; min-width: 180px; }
+    .toolbar input { flex: 1; min-width: 190px; }
     .toolbar select { width: auto; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     .pill {
       display: inline-block;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -119,7 +126,7 @@
 
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
     }
@@ -129,13 +136,13 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Central de Controle • LogoCraft</h1>
-        <div class="sub">Gerador de senhas/códigos Pix e acompanhamento de pedidos, pagamentos e vencimentos</div>
+        <h1>Central LogoCraft • Envio com 1 Clique</h1>
+        <div class="sub">Gere a senha, confirme o Pix e envie direto no E-mail ou WhatsApp do cliente</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn secondary" type="button" onclick="exportBackup()">Exportar Backup (JSON)</button>
+        <button class="btn secondary" type="button" onclick="exportBackup()">Salvar Backup (JSON)</button>
         <label class="btn secondary" style="margin:0;cursor:pointer;">
-          Importar Backup
+          Restaurar Backup
           <input type="file" accept="application/json" hidden onchange="importBackup(event)">
         </label>
       </div>
@@ -150,41 +157,44 @@
 
     <div class="grid">
       <aside class="panel">
-        <h2>Novo Pedido / Gerar Senha</h2>
+        <h2>Cadastrar Pedido &amp; Gerar Senha</h2>
         <form id="orderForm" onsubmit="addOrder(event)">
-          <label for="clientName">Nome do cliente</label>
+          <label for="clientName">Nome do comprador</label>
           <input id="clientName" required placeholder="Ex.: Ana Paula Doces">
 
-          <label for="clientContact">WhatsApp ou contato</label>
-          <input id="clientContact" placeholder="Ex.: (17) 99999-0000">
+          <label for="clientPhone">WhatsApp do comprador (com DDD)</label>
+          <input id="clientPhone" type="tel" placeholder="Ex.: 17999990000">
+
+          <label for="clientEmail">E-mail do comprador</label>
+          <input id="clientEmail" type="email" placeholder="Ex.: cliente@email.com">
 
           <label for="planType">Plano escolhido</label>
-          <select id="planType" onchange="syncPlanDefaults()">
+          <select id="planType" onchange="generateCode()">
             <option value="avulso">Uso Avulso — R$ 4,00 (1 uso)</option>
             <option value="pacote10" selected>Pacote 10 Unidades — R$ 19,00 (10 usos)</option>
             <option value="dias7">Passe Livre 7 Dias — R$ 34,90 (7 dias)</option>
           </select>
 
-          <label for="paymentStatus">Status do pagamento Pix</label>
+          <label for="paymentStatus">Status do Pix</label>
           <select id="paymentStatus">
-            <option value="pendente">Pendente (pediu, ainda não pagou)</option>
             <option value="pago" selected>Pago (Pix confirmado — liberar agora)</option>
+            <option value="pendente">Pendente (aguardando Pix)</option>
           </select>
 
-          <label for="accessCode">Senha / Código gerado</label>
+          <label for="accessCode">Senha gerada automaticamente</label>
           <div class="code-row">
             <input id="accessCode" required readonly>
-            <button class="btn secondary" type="button" onclick="generateCode()">Gerar</button>
+            <button class="btn secondary" type="button" onclick="generateCode()">Trocar</button>
           </div>
 
-          <button class="btn primary full" type="submit">Salvar e Registrar</button>
+          <button class="btn primary full" type="submit">Salvar Pedido e Preparar Envio</button>
         </form>
       </aside>
 
       <main class="panel">
-        <h2>Clientes e Licenças</h2>
+        <h2>Clientes, Senhas e Envio Rápido</h2>
         <div class="toolbar">
-          <input id="searchInput" placeholder="Buscar por nome, contato ou senha..." oninput="renderTable()">
+          <input id="searchInput" placeholder="Buscar por nome, e-mail, Zap ou senha..." oninput="renderTable()">
           <select id="statusFilter" onchange="renderTable()">
             <option value="todos">Todos os status</option>
             <option value="ativo">Ativos</option>
@@ -197,12 +207,12 @@
           <table>
             <thead>
               <tr>
-                <th>Cliente</th>
-                <th>Plano / Valor</th>
+                <th>Comprador</th>
+                <th>Plano</th>
                 <th>Senha</th>
-                <th>Saldo / Validade</th>
+                <th>Validade / Usos</th>
                 <th>Status</th>
-                <th>Ações</th>
+                <th>Enviar / Ações</th>
               </tr>
             </thead>
             <tbody id="ordersBody"></tbody>
@@ -213,7 +223,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'logocraft_orders_v1';
+    const STORAGE_KEY = 'logocraft_orders_v2';
+    const STUDIO_URL = 'https://logo-craft.pages.dev/';
+
     const PLAN_META = {
       avulso: { label: 'Avulso (1)', price: 4.0, uses: 1, days: null, prefix: 'LC1' },
       pacote10: { label: 'Pacote 10', price: 19.0, uses: 10, days: null, prefix: 'LC10' },
@@ -238,10 +250,6 @@
       document.getElementById('accessCode').value = `${prefix}-${rand}`;
     }
 
-    function syncPlanDefaults() {
-      generateCode();
-    }
-
     function computeEffectiveStatus(item) {
       if (!item.paid) return 'pendente';
       if (item.planKey === 'dias7') {
@@ -261,10 +269,35 @@
       return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
 
+    function buildClientMessage(item) {
+      const detail = item.planKey === 'dias7'
+        ? `válido até ${formatDateBR(item.expiresAt)}`
+        : `com ${item.remainingUses} uso(s) disponível(is)`;
+
+      return [
+        `Olá, ${item.name}!`,
+        `Seu acesso ao LogoCraft (${item.planLabel}) foi liberado (${detail}).`,
+        ``,
+        `Senha de acesso: ${item.code}`,
+        `Acesse o estúdio: ${STUDIO_URL}`,
+        ``,
+        `Qualquer dúvida, estou à disposição!`
+      ].join('\n');
+    }
+
+    function normalizeBrazilPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('55') && digits.length >= 12) return digits;
+      if (digits.length === 10 || digits.length === 11) return '55' + digits;
+      return digits;
+    }
+
     function addOrder(e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value.trim();
-      const contact = document.getElementById('clientContact').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
       const planKey = document.getElementById('planType').value;
       const paid = document.getElementById('paymentStatus').value === 'pago';
       const code = document.getElementById('accessCode').value.trim();
@@ -278,7 +311,8 @@
       orders.unshift({
         id: Date.now().toString(36),
         name,
-        contact,
+        phone,
+        email,
         planKey,
         planLabel: meta.label,
         price: meta.price,
@@ -311,22 +345,19 @@
       saveOrders();
     }
 
-    function copyClientMessage(id) {
+    function copyMessage(id) {
       const item = orders.find(o => o.id === id);
       if (!item) return;
-      const info = item.planKey === 'dias7'
-        ? `válida até ${formatDateBR(item.expiresAt)}`
-        : `com ${item.remainingUses} uso(s) disponível(is)`;
-      const msg = `Olá, ${item.name}! Seu acesso ao LogoCraft (${item.planLabel}) foi liberado ${info}.\nSua senha de acesso: ${item.code}`;
+      const msg = buildClientMessage(item);
       navigator.clipboard?.writeText(msg).then(() => {
-        alert('Mensagem com a senha copiada para enviar ao cliente!');
+        alert('Mensagem copiada!');
       }).catch(() => {
         alert(msg);
       });
     }
 
     function deleteOrder(id) {
-      if (!confirm('Remover este registro da lista?')) return;
+      if (!confirm('Remover este registro?')) return;
       orders = orders.filter(o => o.id !== id);
       saveOrders();
     }
@@ -356,14 +387,15 @@
         const matchFilter = filter === 'todos' || st === filter;
         const matchText = !q ||
           o.name.toLowerCase().includes(q) ||
-          (o.contact || '').toLowerCase().includes(q) ||
+          (o.phone || '').toLowerCase().includes(q) ||
+          (o.email || '').toLowerCase().includes(q) ||
           o.code.toLowerCase().includes(q);
         return matchFilter && matchText;
       });
 
       const tbody = document.getElementById('ordersBody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:#667085;text-align:center;padding:24px;">Nenhum registro encontrado.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="color:#667085;text-align:center;padding:24px;">Nenhum pedido cadastrado ainda.</td></tr>';
         return;
       }
 
@@ -371,14 +403,28 @@
         const st = computeEffectiveStatus(o);
         const stLabel = st === 'ativo' ? 'Ativo' : st === 'pendente' ? 'Aguardando Pix' : 'Vencido / Esgotado';
         const validityText = o.planKey === 'dias7'
-          ? (o.paid ? `Vence em: ${formatDateBR(o.expiresAt)}` : 'Inicia ao confirmar Pix')
+          ? (o.paid ? `Vence: ${formatDateBR(o.expiresAt)}` : 'Inicia ao confirmar Pix')
           : `${o.remainingUses} uso(s) restante(s)`;
+
+        const msg = buildClientMessage(o);
+        const waPhone = normalizeBrazilPhone(o.phone);
+        const waUrl = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+        const subject = encodeURIComponent(`Sua senha de acesso ao LogoCraft (${o.planLabel})`);
+        const body = encodeURIComponent(msg);
+        const mailUrl = o.email
+          ? `mailto:${encodeURIComponent(o.email)}?subject=${subject}&body=${body}`
+          : `mailto:?subject=${subject}&body=${body}`;
 
         return `
           <tr>
             <td>
               <strong>${o.name}</strong><br>
-              <small style="color:#667085;">${o.contact || 'Sem contato'} • Pedido: ${formatDateBR(o.createdAt)}</small>
+              <small style="color:#667085;">
+                ${o.phone ? `Zap: ${o.phone}` : 'Sem Zap'} • ${o.email ? o.email : 'Sem e-mail'}
+              </small>
             </td>
             <td>${o.planLabel}<br><strong>${formatBRL(o.price)}</strong></td>
             <td><code>${o.code}</code></td>
@@ -387,8 +433,10 @@
             <td>
               <div class="actions">
                 ${!o.paid ? `<button class="btn primary sm" type="button" onclick="confirmPayment('${o.id}')">Confirmar Pix</button>` : ''}
+                <a class="btn zap sm" href="${waUrl}" target="_blank" rel="noopener">Abrir Zap</a>
+                <a class="btn mail sm" href="${mailUrl}">Enviar E-mail</a>
+                <button class="btn secondary sm" type="button" onclick="copyMessage('${o.id}')">Copiar</button>
                 ${o.paid && o.planKey !== 'dias7' && o.remainingUses > 0 ? `<button class="btn secondary sm" type="button" onclick="consumeOneUse('${o.id}')">-1 uso</button>` : ''}
-                <button class="btn secondary sm" type="button" onclick="copyClientMessage('${o.id}')">Copiar senha</button>
                 <button class="btn danger sm" type="button" onclick="deleteOrder('${o.id}')">Excluir</button>
               </div>
             </td>
@@ -415,10 +463,10 @@
           if (Array.isArray(parsed)) {
             orders = parsed;
             saveOrders();
-            alert('Backup importado com sucesso!');
+            alert('Backup restaurado!');
           }
         } catch {
-          alert('Arquivo de backup inválido.');
+          alert('Arquivo inválido.');
         }
       };
       reader.readAsText(file);
