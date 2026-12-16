@@ -541,7 +541,7 @@
     .pix-box { background: var(--soft); border: 1px dashed #c9c2ff; border-radius: 12px; padding: 14px; margin: 14px 0; font-size: 13px; }
     .pix-key {
       font-family: monospace;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       background: #fff;
       border: 1px solid var(--line);
@@ -617,7 +617,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">PRONTO PARA USAR NO CELULAR OU PC</span>
+          <span class="eyebrow">PRONTO PARA USAR NO PC</span>
           <h1>Seu logo e cartão digital prontos em poucos minutos.</h1>
           <p>Escolha formatos como quadro arredondado, forma de prisma, redondo ou quadro simples, personalize bordas e combinações de cores, envie sua imagem e baixe sua arte.</p>
           <div class="hero-actions">
@@ -874,7 +874,7 @@
         <div class="section-title">
           <span class="eyebrow">ESCOLHA E COMECE</span>
           <h2>Modelos prontos</h2>
-          <p>Toque em um modelo para aplicar o estilo, a combinação de cores e o formato.</p>
+          <p>Clique em um modelo para aplicar o estilo, a combinação de cores e o formato.</p>
         </div>
         <div class="template-grid">
           <button class="template-card" type="button" onclick="applyTemplate('tech')"><span class="template-symbol tech">➤</span><b>Tecnologia</b><small>Prisma moderno e vibrante</small></button>
@@ -954,7 +954,7 @@
           <p><b>Forma de prisma:</b> recorte geométrico facetado com sensação de profundidade e brilho.</p>
           <p><b>Combinação de cores:</b> dupla formada por uma cor principal e uma cor de apoio harmoniosa.</p>
           <p><b>Cartão digital:</b> cartão visual com seus contatos para enviar por mensagem.</p>
-          <p><b>PNG:</b> imagem nítida para celular, site e redes sociais.</p>
+          <p><b>PNG:</b> imagem nítida para site e redes sociais.</p>
           <p><b>JPG:</b> arquivo leve, ideal para envio rápido.</p>
         </details>
       </div>
@@ -975,7 +975,26 @@
         <div id="pixKeyText" class="pix-key">29029273801</div>
         <button class="btn secondary full" type="button" onclick="copyPixKey()">Copiar chave Pix</button>
       </div>
-      <a class="btn primary full" href="5517992644042" target="_blank" rel="noopener">Enviar comprovante e pedir senha</a>
+      <a id="pixWhatsappLink" class="btn primary full" href="https://wa.me/5517992644042" target="_blank" rel="noopener">Enviar comprovante e pedir senha no Zap</a>
+    </div>
+  </div>
+
+  <div id="downloadAuthModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>Confirmar Senha para Baixar</strong>
+        <button class="close-btn" type="button" onclick="closeDownloadModal()">✕</button>
+      </div>
+      <p style="font-size:13px;margin:0 0 12px;">
+        Digite a senha de liberação recebida para baixar em <b id="pendingFormatLabel">PNG</b>.
+      </p>
+      <input
+        id="clientDownloadPassword"
+        type="text"
+        placeholder="Ex.: LC10-ANA-16120608-K4P"
+        style="width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;font-family:monospace;font-weight:700;margin-bottom:12px;"
+      >
+      <button class="btn primary full" type="button" onclick="confirmPasswordAndDownload()">Validar senha e baixar</button>
     </div>
   </div>
 
@@ -997,6 +1016,9 @@
   <script>
     const ADMIN_ACCESS_KEY = window.ADMIN_ACCESS_KEY || 'SUA_SENHA_AQUI';
     const ADMIN_CONTROL_URL = 'controle-logocraft.html';
+    const PIX_KEY_VALUE = '29029273801';
+    const ZAP_NUMBER = '5517992644042';
+    const SHARED_ORDERS_KEY = 'logocraft_orders_v2';
 
     function openAdminControl() {
       const typed = window.prompt('Digite a senha de acesso:');
@@ -1465,7 +1487,21 @@
       return canvas;
     }
 
+    let pendingDownloadFormat = 'png';
+
     function downloadArt(format) {
+      pendingDownloadFormat = format;
+      $('pendingFormatLabel').textContent = format.toUpperCase();
+      $('clientDownloadPassword').value = '';
+      $('downloadAuthModal').classList.add('open');
+      $('clientDownloadPassword').focus();
+    }
+
+    function closeDownloadModal() {
+      $('downloadAuthModal').classList.remove('open');
+    }
+
+    function executeCanvasDownload(format) {
       const canvas = state.tool === 'logo' ? drawLogoCanvas() : drawCardCanvas();
       const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
       const prefix = state.tool === 'logo' ? 'meu-logo' : 'meu-cartao-digital';
@@ -1473,6 +1509,57 @@
       link.download = `${prefix}.${format}`;
       link.href = canvas.toDataURL(mime, 0.94);
       link.click();
+    }
+
+    function confirmPasswordAndDownload() {
+      const typedCode = ($('clientDownloadPassword').value || '').trim().toUpperCase();
+      if (!typedCode) {
+        window.alert('Digite a senha de acesso.');
+        return;
+      }
+
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(SHARED_ORDERS_KEY) || '[]');
+      } catch {
+        orders = [];
+      }
+
+      const now = Date.now();
+      const idx = orders.findIndex(o => (o.code || '').trim().toUpperCase() === typedCode);
+
+      if (idx === -1) {
+        window.alert('Senha não encontrada neste navegador. Confira a senha gerada no controle.');
+        return;
+      }
+
+      const item = orders[idx];
+      if (!item.paid) {
+        window.alert('Este pedido ainda está marcado como aguardando pagamento.');
+        return;
+      }
+
+      if (item.planKey === 'dias7') {
+        if (item.expiresAt && new Date(item.expiresAt).getTime() < now) {
+          window.alert('Este passe de 7 dias já venceu.');
+          return;
+        }
+        closeDownloadModal();
+        executeCanvasDownload(pendingDownloadFormat);
+        return;
+      }
+
+      const usesLeft = Number(item.remainingUses || 0);
+      if (usesLeft <= 0) {
+        window.alert('Os usos desta senha já acabaram.');
+        return;
+      }
+
+      orders[idx].remainingUses = usesLeft - 1;
+      localStorage.setItem(SHARED_ORDERS_KEY, JSON.stringify(orders));
+      closeDownloadModal();
+      executeCanvasDownload(pendingDownloadFormat);
+      window.alert(`Download liberado! Uso(s) restante(s): ${orders[idx].remainingUses}.`);
     }
 
     function copyCardText() {
@@ -1488,6 +1575,9 @@
     function openPixModal(planName, planPrice) {
       $('modalPlanName').textContent = planName;
       $('modalPlanPrice').textContent = planPrice;
+      $('pixKeyText').textContent = PIX_KEY_VALUE;
+      const msg = encodeURIComponent(`Olá! Fiz o Pix (${PIX_KEY_VALUE}) referente ao plano ${planName} (${planPrice}) do LogoCraft e envio o comprovante para receber minha senha.`);
+      $('pixWhatsappLink').href = `https://wa.me/${ZAP_NUMBER}?text=${msg}`;
       $('pixModal').classList.add('open');
     }
 
@@ -1496,15 +1586,16 @@
     }
 
     function copyPixKey() {
-      const key = $('pixKeyText').textContent.trim();
-      navigator.clipboard?.writeText(key).then(() => alert('Chave Pix copiada!')).catch(() => alert('Copie manualmente a chave exibida.'));
+      navigator.clipboard?.writeText(PIX_KEY_VALUE).then(() => alert('Chave Pix copiada!')).catch(() => alert('Copie manualmente a chave exibida.'));
     }
 
     $('pixModal').addEventListener('click', e => { if (e.target.id === 'pixModal') closePixModal(); });
+    $('downloadAuthModal').addEventListener('click', e => { if (e.target.id === 'downloadAuthModal') closeDownloadModal(); });
     $('logoImageInput').addEventListener('change', e => handleImageUpload('logo', e.target.files[0]));
     $('cardImageInput').addEventListener('change', e => handleImageUpload('card', e.target.files[0]));
 
     window.addEventListener('load', () => {
+      $('pixKeyText').textContent = PIX_KEY_VALUE;
       applyCombo('royal');
       selectStyle('minimal');
       selectIcon('star');
