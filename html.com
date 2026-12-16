@@ -474,7 +474,7 @@
       <div class="pix-box">
         <div><b>Chave Pix para pagamento:</b></div>
         <!-- SUBSTITUA APENAS LOCALMENTE ANTES DE PUBLICAR -->
-        <div id="pixKeyText" class="pix-key">SUA_CHAVE_PIX_AQUI</div>
+        <div id="pixKeyText" class="pix-key">29029273801</div>
         <button class="btn secondary full" type="button" onclick="copyPixKey()">Copiar chave Pix</button>
       </div>
 
@@ -484,7 +484,7 @@
 
       <div class="modal-actions">
         <!-- SUBSTITUA SEU_LINK_DE_CONTATO_AQUI PELO SEU LINK DE WHATSAPP OU CONTATO -->
-        <a id="sendReceiptLink" class="btn primary full" href="SEU_LINK_DE_CONTATO_AQUI" target="_blank" rel="noopener">Enviar comprovante e pedir senha</a>
+        <a id="sendReceiptLink" class="btn primary full" href="5517992644042" target="_blank" rel="noopener">Enviar comprovante e pedir senha</a>
         <a class="btn secondary full" href="index.html">Já tenho senha • Abrir Estúdio</a>
       </div>
     </div>
